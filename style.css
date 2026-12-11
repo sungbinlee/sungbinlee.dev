@@ -1,6 +1,6 @@
-/* 종이 — 따뜻한 종이 바탕과 결, 잉크빛 명조, 책처럼 */
+/* Paper — warm paper with grain, ink-colored serif, set like a book */
 
-/* 밝게가 기본, OS 가 어두우면 어둡게, 버튼으로 고르면 그것으로 (data-theme) */
+/* Light by default, dark if the OS is dark, or whatever the toggle picked (data-theme) */
 :root {
   --bg: #f4efe4; --fg: #2b2620; --muted: #6e6457; --line: #d9cfbd; --link: #8a3b1c; --code: #ece5d6; --mark: #f3dfa2;
   --grain: .07; color-scheme: light;
@@ -8,7 +8,7 @@
 :root[data-theme=dark] { --bg: #1d1b18; --fg: #e9e2d3; --muted: #a2988a; --line: #3a352e; --link: #e2a27e; --code: #26231f; --mark: #5a4a22; --grain: .05; color-scheme: dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg: #1d1b18; --fg: #e9e2d3; --muted: #a2988a; --line: #3a352e; --link: #e2a27e; --code: #26231f; --mark: #5a4a22; --grain: .05; color-scheme: dark; } }
 
-/* 종이 결: 아주 옅은 노이즈를 바탕에 깔기 */
+/* Paper grain: a faint noise layer behind everything */
 html { background: var(--bg); }
 html::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: var(--grain);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -21,7 +21,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 1px dashed var(--link); outline-offset: 3px; }
 
-/* 머리: 책 표지처럼 가운데 제호 + 이중선 */
+/* Masthead: centered title and a double rule, like a book cover */
 header { text-align: center; padding: 3.5rem 0 1.1rem; margin-bottom: 2.5rem; border-bottom: 3px double var(--line); }
 header a { color: inherit; text-decoration: none; }
 .brand { display: block; font-size: 1.55rem; font-weight: 700; letter-spacing: .02em; }
@@ -30,7 +30,7 @@ nav a, #theme { margin: 0 .6rem; color: var(--muted); }
 nav a:hover, #theme:hover { color: var(--link); }
 #theme { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 
-/* 제목 */
+/* Headings */
 h1, h2, h3 { font-weight: 700; line-height: 1.4; letter-spacing: -.005em; }
 h1 { font-size: 1.85rem; margin: 2rem 0 .4rem; }
 h2 { font-size: 1.3rem; margin: 3.2rem 0 .9rem; }
@@ -41,7 +41,7 @@ article > .meta::after { content: "⁂"; display: block; margin: 1.4rem 0 2rem; 
 .meta, time { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
 .home-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* 글 목록: 책 목차처럼  제목 ········ 날짜 */
+/* Post list: like a table of contents  Title ········ date */
 .list { list-style: none; padding: 0; margin: 0; }
 .list li { display: flex; align-items: baseline; gap: .6rem; padding: .32rem 0; }
 .list a { order: 0; color: inherit; text-decoration: none; }
@@ -49,7 +49,7 @@ article > .meta::after { content: "⁂"; display: block; margin: 1.4rem 0 2rem; 
 .list li::after { content: ""; order: 1; flex: 1 1 2rem; min-width: 2rem; border-bottom: 1px dotted var(--muted); opacity: .6; transform: translateY(-.3em); }
 .list time { order: 2; flex: none; font-size: .82rem; }
 
-/* 목차 상자 */
+/* Contents box */
 .toc { font-size: .9rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .8rem 0; margin: 0 0 2.4rem; }
 .toc summary { color: var(--muted); cursor: pointer; letter-spacing: .1em; }
 .toc ul { list-style: none; padding: 0; margin: .5rem 0 0; }
@@ -57,7 +57,7 @@ article > .meta::after { content: "⁂"; display: block; margin: 1.4rem 0 2rem; 
 .toc .h3, li.sub { margin-left: 1.25rem; }
 li.sub { list-style: circle; }
 
-/* 본문 */
+/* Body */
 p { margin: 0 0 1.25rem; }
 ul, ol { padding-left: 1.4rem; } li { margin: .2rem 0; }
 blockquote { margin: 2rem 0; padding: 0 1.5rem; color: var(--muted); position: relative; }
@@ -74,7 +74,7 @@ hr { border: 0; margin: 3rem 0; text-align: center; } hr::after { content: "⁂"
 .tags { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .88rem; }
 .tags a { margin-right: .8rem; text-decoration: none; color: var(--muted); } .tags a:hover { color: var(--link); }
 
-/* 꼬리 */
+/* Footer */
 footer { margin: 5rem 0 3rem; padding-top: 1.2rem; border-top: 3px double var(--line); color: var(--muted); font-size: .82rem; text-align: center; letter-spacing: .05em; }
 
 @media (max-width: 34rem) {

@@ -23,13 +23,13 @@
 {{head}}
 </head>
 <body>
-<header><a href="/" class="brand">{{site}}</a> <nav><a href="/tags/">태그</a> <a href="/about/">소개</a> <a href="/feed.xml">RSS</a> <button id="theme" type="button" aria-label="밝게/어둡게 바꾸기">◐</button></nav></header>
+<header><a href="/" class="brand">{{site}}</a> <nav><a href="/tags/">Tags</a> <a href="/about/">About</a> <a href="/feed.xml">RSS</a> <button id="theme" type="button" aria-label="Toggle light/dark theme">◐</button></nav></header>
 <main>
 {{content}}
 </main>
 <footer>© {{author}}</footer>
 <script>
-document.getElementById('theme').onclick = () => {   // 밝게 ↔ 어둡게, 고른 것은 기억
+document.getElementById('theme').onclick = () => {   // light ↔ dark, remembered
   const root = document.documentElement;
   const now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   root.dataset.theme = now === 'dark' ? 'light' : 'dark';

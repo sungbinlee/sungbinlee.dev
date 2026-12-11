@@ -173,7 +173,7 @@ function build() {
   // 글 페이지
   for (const p of posts) {
     const toc = p.headings.length >= 3
-      ? `<details class="toc"${p.headings.length <= 8 ? ' open' : ''}><summary>목차</summary><ul>${p.headings.map(h => `<li class="h${h.level}"><a href="#${h.id}">${h.title}</a></li>`).join('')}</ul></details>`
+      ? `<details class="toc"${p.headings.length <= 8 ? ' open' : ''}><summary>Contents</summary><ul>${p.headings.map(h => `<li class="h${h.level}"><a href="#${h.id}">${h.title}</a></li>`).join('')}</ul></details>`
       : '';
     const tags = p.tags.map(t => `<a href="/tags/#${slug(t)}">#${esc(t)}</a>`).join(' ');
     const jsonld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
@@ -191,8 +191,8 @@ function build() {
   // 태그 페이지 (한 페이지에 모두)
   const byTag = {};
   for (const p of posts) for (const t of p.tags) (byTag[slug(t)] ||= { name: t, posts: [] }).posts.push(p);
-  save('tags/index.html', render({ title: `태그 | ${site.title}`, url: '/tags/',
-    content: '<h1>태그</h1>\n' + Object.keys(byTag).sort().map(t => `<h2 id="${t}">#${esc(byTag[t].name)}</h2>\n${postList(byTag[t].posts)}`).join('\n') }));
+  save('tags/index.html', render({ title: `Tags | ${site.title}`, url: '/tags/',
+    content: '<h1>Tags</h1>\n' + Object.keys(byTag).sort().map(t => `<h2 id="${t}">#${esc(byTag[t].name)}</h2>\n${postList(byTag[t].posts)}`).join('\n') }));
 
   // 고정 페이지: pages/about.md → /about/
   for (const file of fs.readdirSync('pages').filter(f => f.endsWith('.md'))) {
@@ -203,7 +203,7 @@ function build() {
   }
 
   // 404, 스타일, 미디어
-  save('404.html', render({ title: '없는 페이지', url: '/404.html', content: '<h1>404</h1><p><a href="/">처음으로</a></p>' }));
+  save('404.html', render({ title: 'Page not found', url: '/404.html', content: '<h1>404</h1><p>Page not found. <a href="/">Home</a></p>' }));
   fs.copyFileSync('style.css', 'dist/style.css');
   if (fs.existsSync('media')) fs.cpSync('media', 'dist/media', { recursive: true });
 

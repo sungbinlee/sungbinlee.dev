@@ -1,4 +1,4 @@
 ---
-title: 소개
+title: About
 description:
 ---
