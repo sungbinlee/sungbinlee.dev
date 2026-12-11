@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:site_name" content="{{site}}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="{{type}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/atom+xml" title="{{site}}" href="/feed.xml">
+<link rel="stylesheet" href="/style.css">
+{{head}}
+</head>
+<body>
+<header><a href="/" class="brand">{{site}}</a> <nav><a href="/tags/">태그</a> <a href="/about/">소개</a> <a href="/feed.xml">RSS</a></nav></header>
+<main>
+{{content}}
+</main>
+<footer>© {{author}}</footer>
+</body>
+</html>
