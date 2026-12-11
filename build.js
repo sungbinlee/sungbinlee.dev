@@ -132,6 +132,11 @@ function markdown(src) {
 }
 
 // ── 3. 페이지 만들기 ────────────────────────────────
+// 구글 애널리틱스: site.json 의 "ga" 에 측정 ID(G-…)가 있을 때만, 실제 도메인에서만 집계 (localhost·에디터는 제외)
+const analytics = /^G-[A-Z0-9]+$/.test(site.ga || '') ? `
+<script async src="https://www.googletagmanager.com/gtag/js?id=${site.ga}"></script>
+<script>if (location.hostname === ${JSON.stringify(new URL(site.url).hostname)}) { window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${site.ga}'); }</script>` : '';
+
 function render(page) {
   const values = {
     site: esc(site.title),
@@ -140,7 +145,7 @@ function render(page) {
     description: esc(page.description || site.description),
     url: site.url + encodeURI(page.url),
     type: page.type || 'website',
-    head: page.head || '',
+    head: (page.head || '') + analytics,
     content: page.content,
   };
   return template.replace(/{{(\w+)}}/g, (_, key) => values[key] ?? '');
