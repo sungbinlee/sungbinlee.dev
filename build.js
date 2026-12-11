@@ -173,7 +173,7 @@ function build() {
   // 글 페이지
   for (const p of posts) {
     const toc = p.headings.length >= 3
-      ? `<details class="toc" open><summary>목차</summary><ul>${p.headings.map(h => `<li class="h${h.level}"><a href="#${h.id}">${h.title}</a></li>`).join('')}</ul></details>`
+      ? `<details class="toc"${p.headings.length <= 8 ? ' open' : ''}><summary>목차</summary><ul>${p.headings.map(h => `<li class="h${h.level}"><a href="#${h.id}">${h.title}</a></li>`).join('')}</ul></details>`
       : '';
     const tags = p.tags.map(t => `<a href="/tags/#${slug(t)}">#${esc(t)}</a>`).join(' ');
     const jsonld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
@@ -186,7 +186,7 @@ function build() {
   }
 
   // 첫 페이지
-  save('index.html', render({ title: site.title, url: '/', content: `<h1>${esc(site.title)}</h1>\n${postList(posts)}` }));
+  save('index.html', render({ title: site.title, url: '/', content: `<h1 class="home-title">${esc(site.title)}</h1>\n${postList(posts)}` }));
 
   // 태그 페이지 (한 페이지에 모두)
   const byTag = {};
