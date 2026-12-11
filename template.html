@@ -15,14 +15,23 @@
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/atom+xml" title="{{site}}" href="/feed.xml">
+<script>try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme } catch (e) {}</script>
 <link rel="stylesheet" href="/style.css">
 {{head}}
 </head>
 <body>
-<header><a href="/" class="brand">{{site}}</a> <nav><a href="/tags/">태그</a> <a href="/about/">소개</a> <a href="/feed.xml">RSS</a></nav></header>
+<header><a href="/" class="brand">{{site}}</a> <nav><a href="/tags/">태그</a> <a href="/about/">소개</a> <a href="/feed.xml">RSS</a> <button id="theme" type="button" aria-label="밝게/어둡게 바꾸기">◐</button></nav></header>
 <main>
 {{content}}
 </main>
 <footer>© {{author}}</footer>
+<script>
+document.getElementById('theme').onclick = () => {   // 밝게 ↔ 어둡게, 고른 것은 기억
+  const root = document.documentElement;
+  const now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+  try { localStorage.theme = root.dataset.theme; } catch (e) {}
+};
+</script>
 </body>
 </html>
