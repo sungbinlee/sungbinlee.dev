@@ -203,7 +203,20 @@ function build() {
   }
 
   // 404, 스타일, 미디어
-  save('404.html', render({ title: 'Page not found', url: '/404.html', content: '<h1>404</h1><p>Page not found. <a href="/">Home</a></p>' }));
+  save('404.html', render({ title: 'Page not found', url: '/404.html', content: `<div class="lost">
+<pre aria-hidden="true">
+ ______________
+|              |
+|   4  0  4    |
+|    (._.)     |
+|              |
+|/\\/\\/\\/\\/\\/\\/\\|
+   ✂ - - - - - -
+</pre>
+<h1>This page got torn out.</h1>
+<p>Maybe the wind took it 🍃, or maybe it was never written. 📝</p>
+<p><a href="/">← Back to the contents</a> · <a href="/tags/">Browse by tag 🔖</a></p>
+</div>` }));
   fs.copyFileSync('style.css', 'dist/style.css');
   if (fs.existsSync('media')) fs.cpSync('media', 'dist/media', { recursive: true });
 
@@ -240,8 +253,9 @@ if (command === 'library') {
     try { file = path.join('dist', path.normalize(decodeURIComponent(req.url.split('?')[0]))); } catch {}
     if (file.endsWith(path.sep) || !path.extname(file)) file = path.join(file, 'index.html');
     fs.readFile(file, (err, data) => {
+      if (err) { file = 'dist/404.html'; data = fs.existsSync(file) ? fs.readFileSync(file) : '404'; } // GitHub Pages 처럼 404.html
       res.writeHead(err ? 404 : 200, { 'content-type': file.endsWith('.css') ? 'text/css' : file.endsWith('.html') ? 'text/html; charset=utf-8' : '' });
-      res.end(err ? '404' : data);
+      res.end(data);
     });
   }).listen(4000, '127.0.0.1', () => console.log('http://localhost:4000'));
 } else {
